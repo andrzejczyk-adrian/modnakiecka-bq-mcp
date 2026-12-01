@@ -2,6 +2,13 @@
 
 Najnowsze na górze. Przy aktualizacji (CZĘŚĆ 7 instrukcji) Claude pokazuje wpisy, których jeszcze nie było.
 
+## 01.12.2026
+
+- **Kontekst firmy w serwerze:** `load_project` zwraca teraz bazową wiedzę o Modnej Kiecce (kanały sprzedaży
+  z aplikacją, jakie dane są i jakich nie ma, projekty, ostatnie wnioski i hipotezy). Nowe narzędzie
+  `search_context` przeszukuje context log i dokumenty kontekstu; `read_document("kontekst/<obszar>")` daje szczegóły.
+- Zasady (`CLAUDE.md`): nowa sekcja „Kontekst firmy - zanim odpowiesz". Po aktualizacji zrób `/exit` i ponownie `claude`.
+
 ## 13.11.2026
 
 - Konto **Biuro Modna Kiecka** (`modna-kiecka-biuro`) - piąte konto, te same uprawnienia (tylko odczyt).

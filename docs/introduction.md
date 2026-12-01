@@ -13,6 +13,12 @@ Before greeting the user or asking any questions, perform these steps in the bac
 2. **Load the Project:** Call `load_project`. The response will contain:
    - `project` — BigQuery identifiers (`googleCloudProjectId`, `datasetId`).
    - `dataSources` — Available data sources to analyse.
+   - `businessContext` - the Modna Kiecka knowledge base (sales channels including the
+     mobile app, which data exists and which does not, sources of truth, projects in
+     progress, latest conclusions and hypotheses). Read it fully; it overrides generic
+     assumptions and generic AIO documentation.
+3. **Never claim something does not exist or is unknown** (a sales channel, a dataset,
+   an analysis) before calling `search_context`. Area details: `read_document("kontekst/<area>")`.
 
 ---
 

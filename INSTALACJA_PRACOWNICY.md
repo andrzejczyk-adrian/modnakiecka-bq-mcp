@@ -567,7 +567,7 @@ modnakiecka-bq-mcp/INSTALACJA_PRACOWNICY.md. Mój numer konta to N.
 - **Uwaga:** rola na poziomie projektu daje odczyt wszystkich zbiorów danych, w tym kolumn z danymi osobowymi
   (np. e-mail, telefon, adres w surowych tabelach). Zasada nr 6 w `CLAUDE.md` jest instrukcją dla Claude, nie blokadą.
   Węższy wariant: `dataViewer` tylko na zbiorach `analityka`, `zamowieniamodnakiecka`, `witcloud_qfmdjgmqib6ghnpoimik`,
-  `analytics_291537403` (+ `jobUser` na projekcie), ewentualnie zabezpieczenie kolumn osobowych.
+  `analytics_291537403`, `kontekst` (kontekst firmy dla `load_project` i `search_context`) (+ `jobUser` na projekcie), ewentualnie zabezpieczenie kolumn osobowych.
 - Klucze JSON nie są w żadnym repozytorium. Przekazuj je bezpiecznym kanałem (menedżer haseł, link wygasający),
   nie zwykłym mailem. Przypisanie numerów do osób trzymaj poza tym (publicznym) repozytorium.
 - Wyłączenie dostępu osoby (np. odejście z firmy) - najszybciej wyłączyć konto:

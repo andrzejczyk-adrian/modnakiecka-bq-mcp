@@ -18,10 +18,13 @@ dostępu do zewnętrznej platformy danych — wystarczy dostęp do własnego Big
 | `get_table_schema` | schemat tabeli (pola, typy, tryby) |
 | `describe_columns` | opisy biznesowe wybranych kolumn |
 | `run_query` | **wyłącznie SELECT/WITH**, limit skanu 4 GB/zapytanie, max 10 000 wierszy |
-| `list_documents` / `read_document` | wbudowana dokumentacja AIO |
+| `list_documents` / `read_document` | wbudowana dokumentacja AIO + dokumenty kontekstu firmy (`kontekst/...`) |
+| `search_context` | przeszukuje kontekst firmy: context log (zmiany, hipotezy, trendy, wnioski, stan danych) i dokumenty |
 
 Różnice vs oryginalna platforma: brak wyboru projektu (serwer na stałe wskazuje Modną
-Kieckę), brak business contexts / context log (to funkcje platformy źródłowej).
+Kieckę). Kontekst biznesowy (business context + context log) serwer czyta z datasetu
+`kontekst` w BigQuery klienta - treść nie jest częścią tego publicznego repozytorium,
+publikuje ją administrator z prywatnego repo kontekstowego.
 Przykłady SQL w dokumentacji są automatycznie lokalizowane do pełnych fizycznych
 nazw tabel (`bq-modnakiecka.witcloud_qfmdjgmqib6ghnpoimik.aio_*_szdsp`).
 

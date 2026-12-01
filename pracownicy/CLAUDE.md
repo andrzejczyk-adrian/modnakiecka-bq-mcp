@@ -16,10 +16,22 @@ każdej sesji uruchomionej w tym folderze. Kopia wzorcowa: repo `modnakiecka-bq-
   `curl -fsSL https://raw.githubusercontent.com/andrzejczyk-adrian/modnakiecka-bq-mcp/main/INSTALACJA_PRACOWNICY.md -o INSTALACJA_PRACOWNICY.md`
   i przeczytaj w całości).
 
+## Kontekst firmy - zanim odpowiesz
+
+- `load_project` zwraca pole `businessContext`: bazową wiedzę o Modnej Kiecce (kanały sprzedaży, w tym aplikacja
+  mobilna, jakie dane są w hurtowni i jakich nie ma, źródła prawdy, projekty w toku, ostatnie wnioski i hipotezy).
+  Przeczytaj je na starcie sesji i traktuj jako obowiązujące.
+- **Zanim napiszesz, że czegoś nie ma, nie wiadomo albo nie było analizowane - wywołaj `search_context`**
+  (np. `search_context("aplikacja udział")`). Szczegóły obszaru: `read_document("kontekst/<obszar>")`,
+  raporty i analizy: slug ze ścieżki, np. `read_document("bq/docs/mobile-app")`.
+- Liczby w kontekście mają datę i źródło. Aktualne wartości licz z hurtowni według źródeł prawdy niżej.
+- Kontekst aktualizuje administrator (Adrian). Jeśli użytkownik poda nowy fakt o firmie, powiedz, że warto
+  przekazać go administratorowi, bo sam kontekst jest tylko do odczytu.
+
 ## Dostęp
 
 - Serwer MCP `modnakiecka-bq` (narzędzia: `load_project`, `list_tables`, `get_table_schema`, `describe_columns`,
-  `run_query`, `list_documents`, `read_document`). Tylko odczyt (SELECT/WITH), maks. 4 GB skanu na zapytanie.
+  `run_query`, `list_documents`, `read_document`, `search_context`). Tylko odczyt (SELECT/WITH), maks. 4 GB skanu na zapytanie.
 - Projekt Google Cloud: `bq-modnakiecka`, region EU. Konto serwisowe pracownika: `modna-kiecka-N` (N = 1-4 albo `biuro`; tylko odczyt).
 - **Plik klucza `~/.modnakiecka/modna-kiecka-N.json` to sekret.** Nigdy go nie czytaj, nie wyświetlaj, nie przeszukuj
   (Read, Grep, cat, type) i nie kopiuj. Do danych używaj serwera MCP albo skryptów z `modnakiecka-bq-mcp/pracownicy/`,
